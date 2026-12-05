@@ -1,0 +1,1459 @@
+{
+  "curriculum": "curriculum_BE CSE.json",
+  "benchmark": "benchmark_MIT_CS_6-3.json",
+  "generated_at": "2026-10-23T02:20:32.130661+00:00",
+  "thresholds": {
+    "covered": 0.75,
+    "partial": 0.55
+  },
+  "benchmark_skill_count": 77,
+  "institution_skill_count": 133,
+  "summary": {
+    "missing": 38,
+    "partial": 25,
+    "covered": 14
+  },
+  "benchmark_skills": [
+    {
+      "skill": "avl trees",
+      "status": "missing",
+      "similarity": 0.278,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "bellman-ford algorithm",
+      "status": "missing",
+      "similarity": 0.505,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "binary heaps",
+      "status": "missing",
+      "similarity": 0.388,
+      "closest_institution_skill": "memory management",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "binary trees",
+      "status": "missing",
+      "similarity": 0.442,
+      "closest_institution_skill": "data structures",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "breadth-first search",
+      "status": "missing",
+      "similarity": 0.528,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "client/server web applications",
+      "status": "missing",
+      "similarity": 0.509,
+      "closest_institution_skill": "web development",
+      "benchmark_courses": [
+        "6.1040"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "code readability",
+      "status": "missing",
+      "similarity": 0.503,
+      "closest_institution_skill": "computability",
+      "benchmark_courses": [
+        "6.1020"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "compression",
+      "status": "missing",
+      "similarity": 0.397,
+      "closest_institution_skill": "file operations",
+      "benchmark_courses": [
+        "6.3000"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "depth-first search",
+      "status": "missing",
+      "similarity": 0.451,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "dijkstra's algorithm",
+      "status": "missing",
+      "similarity": 0.54,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "discrete mathematics",
+      "status": "missing",
+      "similarity": 0.5,
+      "closest_institution_skill": "arithmetic and logic unit",
+      "benchmark_courses": [
+        "6.1200[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "distributed systems",
+      "status": "missing",
+      "similarity": 0.549,
+      "closest_institution_skill": "computer system",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "dynamic programming: all-pairs shortest paths",
+      "status": "missing",
+      "similarity": 0.507,
+      "closest_institution_skill": "greedy methods and dynamic programming",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "filtering",
+      "status": "missing",
+      "similarity": 0.4,
+      "closest_institution_skill": "query processing and indexing",
+      "benchmark_courses": [
+        "6.3000"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "fourier analysis",
+      "status": "missing",
+      "similarity": 0.372,
+      "closest_institution_skill": "integral calculus",
+      "benchmark_courses": [
+        "6.3000"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "hashing",
+      "status": "missing",
+      "similarity": 0.475,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "image data",
+      "status": "missing",
+      "similarity": 0.488,
+      "closest_institution_skill": "data visualization",
+      "benchmark_courses": [
+        "6.3900"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "internet of things",
+      "status": "missing",
+      "similarity": 0.455,
+      "closest_institution_skill": "computers",
+      "benchmark_courses": [
+        "6.1820[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "linear-time sorting",
+      "status": "missing",
+      "similarity": 0.461,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "naming",
+      "status": "missing",
+      "similarity": 0.331,
+      "closest_institution_skill": "python",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "networking",
+      "status": "missing",
+      "similarity": 0.535,
+      "closest_institution_skill": "computers",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "overfitting and generalization",
+      "status": "missing",
+      "similarity": 0.369,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.3900"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "p versus np",
+      "status": "missing",
+      "similarity": 0.309,
+      "closest_institution_skill": "computational thinking",
+      "benchmark_courses": [
+        "6.1400[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "performance",
+      "status": "missing",
+      "similarity": 0.495,
+      "closest_institution_skill": "memory",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "positioning",
+      "status": "missing",
+      "similarity": 0.36,
+      "closest_institution_skill": "girders",
+      "benchmark_courses": [
+        "6.1820[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "proof techniques",
+      "status": "missing",
+      "similarity": 0.436,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1200[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "recursion",
+      "status": "missing",
+      "similarity": 0.342,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1010"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "reinforcement learning",
+      "status": "missing",
+      "similarity": 0.425,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.3900"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "sampling",
+      "status": "missing",
+      "similarity": 0.362,
+      "closest_institution_skill": "descriptive statistics",
+      "benchmark_courses": [
+        "6.3000"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "sensing",
+      "status": "missing",
+      "similarity": 0.324,
+      "closest_institution_skill": "nano-devices",
+      "benchmark_courses": [
+        "6.1820[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "sequence data",
+      "status": "missing",
+      "similarity": 0.527,
+      "closest_institution_skill": "data structures",
+      "benchmark_courses": [
+        "6.3900"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "signal processing",
+      "status": "missing",
+      "similarity": 0.505,
+      "closest_institution_skill": "theory of computation",
+      "benchmark_courses": [
+        "6.3000"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "sorting",
+      "status": "missing",
+      "similarity": 0.444,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "stack and heap",
+      "status": "missing",
+      "similarity": 0.467,
+      "closest_institution_skill": "memory management",
+      "benchmark_courses": [
+        "6.1903"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "supervised learning",
+      "status": "missing",
+      "similarity": 0.445,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.3900"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "weighted shortest paths",
+      "status": "missing",
+      "similarity": 0.47,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "wireless communication",
+      "status": "missing",
+      "similarity": 0.315,
+      "closest_institution_skill": "computers",
+      "benchmark_courses": [
+        "6.1820[J]"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "xv6",
+      "status": "missing",
+      "similarity": 0.286,
+      "closest_institution_skill": "eer extensions",
+      "benchmark_courses": [
+        "6.1810"
+      ],
+      "institution_courses": []
+    },
+    {
+      "skill": "computational complexity",
+      "status": "partial",
+      "similarity": 0.651,
+      "closest_institution_skill": "theory of computation",
+      "benchmark_courses": [
+        "6.1210",
+        "6.1400[J]"
+      ],
+      "institution_courses": [
+        "CS25C14"
+      ]
+    },
+    {
+      "skill": "algorithm design",
+      "status": "partial",
+      "similarity": 0.742,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1220[J]"
+      ],
+      "institution_courses": [
+        "CS25C03",
+        "CS25C11",
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "assembly language",
+      "status": "partial",
+      "similarity": 0.63,
+      "closest_institution_skill": "programming languages",
+      "benchmark_courses": [
+        "6.1903"
+      ],
+      "institution_courses": [
+        "CS25C03"
+      ]
+    },
+    {
+      "skill": "computational modeling",
+      "status": "partial",
+      "similarity": 0.664,
+      "closest_institution_skill": "functional modeling",
+      "benchmark_courses": [
+        "6.1000"
+      ],
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "computer architecture",
+      "status": "partial",
+      "similarity": 0.657,
+      "closest_institution_skill": "computer system",
+      "benchmark_courses": [
+        "6.1910"
+      ],
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "computer networks",
+      "status": "partial",
+      "similarity": 0.645,
+      "closest_institution_skill": "computers",
+      "benchmark_courses": [
+        "6.5820"
+      ],
+      "institution_courses": [
+        "CS25C03"
+      ]
+    },
+    {
+      "skill": "data types",
+      "status": "partial",
+      "similarity": 0.664,
+      "closest_institution_skill": "data structures",
+      "benchmark_courses": [
+        "6.1010"
+      ],
+      "institution_courses": [
+        "MA25C14"
+      ]
+    },
+    {
+      "skill": "databases",
+      "status": "partial",
+      "similarity": 0.63,
+      "closest_institution_skill": "dbms and data modeling",
+      "benchmark_courses": [
+        "6.1040"
+      ],
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "designing for change",
+      "status": "partial",
+      "similarity": 0.559,
+      "closest_institution_skill": "software design",
+      "benchmark_courses": [
+        "6.1020"
+      ],
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "digital systems design",
+      "status": "partial",
+      "similarity": 0.641,
+      "closest_institution_skill": "digital electronics",
+      "benchmark_courses": [
+        "6.1910"
+      ],
+      "institution_courses": [
+        "EE25C01"
+      ]
+    },
+    {
+      "skill": "dynamic programming: pseudopolynomial algorithms",
+      "status": "partial",
+      "similarity": 0.656,
+      "closest_institution_skill": "greedy methods and dynamic programming",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": [
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "dynamic programming: recursive algorithms",
+      "status": "partial",
+      "similarity": 0.68,
+      "closest_institution_skill": "greedy methods and dynamic programming",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": [
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "dynamic programming: subproblems",
+      "status": "partial",
+      "similarity": 0.67,
+      "closest_institution_skill": "greedy methods and dynamic programming",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": [
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "fault tolerance, atomicity and recovery",
+      "status": "partial",
+      "similarity": 0.577,
+      "closest_institution_skill": "transactions, concurrency and recovery",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "johnson's algorithm",
+      "status": "partial",
+      "similarity": 0.598,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": [
+        "CS25C03",
+        "CS25C11",
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "machine learning",
+      "status": "partial",
+      "similarity": 0.581,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.3900"
+      ],
+      "institution_courses": [
+        "CS25C03",
+        "CS25C11",
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "memory hierarchy",
+      "status": "partial",
+      "similarity": 0.745,
+      "closest_institution_skill": "memory management",
+      "benchmark_courses": [
+        "6.1910"
+      ],
+      "institution_courses": [
+        "CS25C11"
+      ]
+    },
+    {
+      "skill": "operating systems: managing complexity and modularity",
+      "status": "partial",
+      "similarity": 0.697,
+      "closest_institution_skill": "operating systems",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": [
+        "CS25C11"
+      ]
+    },
+    {
+      "skill": "pointers",
+      "status": "partial",
+      "similarity": 0.688,
+      "closest_institution_skill": "strings & pointers",
+      "benchmark_courses": [
+        "6.1903"
+      ],
+      "institution_courses": [
+        "CS25C01"
+      ]
+    },
+    {
+      "skill": "processor implementation",
+      "status": "partial",
+      "similarity": 0.605,
+      "closest_institution_skill": "instruction-level parallelism, parallel processing concepts",
+      "benchmark_courses": [
+        "6.1910"
+      ],
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "product design",
+      "status": "partial",
+      "similarity": 0.635,
+      "closest_institution_skill": "software design",
+      "benchmark_courses": [
+        "6.1040"
+      ],
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "security and privacy",
+      "status": "partial",
+      "similarity": 0.551,
+      "closest_institution_skill": "cybersecurity",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": [
+        "CS25C15"
+      ]
+    },
+    {
+      "skill": "societal impact of computer systems",
+      "status": "partial",
+      "similarity": 0.613,
+      "closest_institution_skill": "computer system",
+      "benchmark_courses": [
+        "6.1800"
+      ],
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "systems programming",
+      "status": "partial",
+      "similarity": 0.649,
+      "closest_institution_skill": "software design",
+      "benchmark_courses": [
+        "6.1810"
+      ],
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "testing and debugging",
+      "status": "partial",
+      "similarity": 0.658,
+      "closest_institution_skill": "unit testing",
+      "benchmark_courses": [
+        "6.1020"
+      ],
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "algorithms",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1210",
+        "6.1220[J]",
+        "6.3900"
+      ],
+      "institution_courses": [
+        "CS25C03",
+        "CS25C11",
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "operating systems",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "operating systems",
+      "benchmark_courses": [
+        "6.1800",
+        "6.1810"
+      ],
+      "institution_courses": [
+        "CS25C11"
+      ]
+    },
+    {
+      "skill": "python",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "python",
+      "benchmark_courses": [
+        "6.1000",
+        "6.1903"
+      ],
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "algorithm analysis",
+      "status": "covered",
+      "similarity": 0.833,
+      "closest_institution_skill": "algorithms",
+      "benchmark_courses": [
+        "6.1220[J]"
+      ],
+      "institution_courses": [
+        "CS25C03",
+        "CS25C11",
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "c programming",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "c programming",
+      "benchmark_courses": [
+        "6.1903"
+      ],
+      "institution_courses": [
+        "CS25C01"
+      ]
+    },
+    {
+      "skill": "computability",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "computability",
+      "benchmark_courses": [
+        "6.1400[J]"
+      ],
+      "institution_courses": [
+        "CS25C14"
+      ]
+    },
+    {
+      "skill": "data structures",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "data structures",
+      "benchmark_courses": [
+        "6.1210"
+      ],
+      "institution_courses": [
+        "MA25C14"
+      ]
+    },
+    {
+      "skill": "data visualization",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "data visualization",
+      "benchmark_courses": [
+        "6.8530"
+      ],
+      "institution_courses": [
+        "CS25C03"
+      ]
+    },
+    {
+      "skill": "memory management",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "memory management",
+      "benchmark_courses": [
+        "6.1903"
+      ],
+      "institution_courses": [
+        "CS25C11"
+      ]
+    },
+    {
+      "skill": "python programming",
+      "status": "covered",
+      "similarity": 0.907,
+      "closest_institution_skill": "python",
+      "benchmark_courses": [
+        "6.1000"
+      ],
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "software design",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "software design",
+      "benchmark_courses": [
+        "6.1040"
+      ],
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "software development",
+      "status": "covered",
+      "similarity": 0.824,
+      "closest_institution_skill": "software engineering",
+      "benchmark_courses": [
+        "6.1020"
+      ],
+      "institution_courses": [
+        "CS25C10",
+        "CS25C15"
+      ]
+    },
+    {
+      "skill": "software engineering",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "software engineering",
+      "benchmark_courses": [
+        "6.1010"
+      ],
+      "institution_courses": [
+        "CS25C10",
+        "CS25C15"
+      ]
+    },
+    {
+      "skill": "theory of computation",
+      "status": "covered",
+      "similarity": 1.0,
+      "closest_institution_skill": "theory of computation",
+      "benchmark_courses": [
+        "6.1400[J]"
+      ],
+      "institution_courses": [
+        "CS25C14"
+      ]
+    }
+  ],
+  "institution_only_skills": [
+    {
+      "skill": "ac fundamentals",
+      "similarity_to_benchmark": 0.321,
+      "institution_courses": [
+        "EE25C01"
+      ]
+    },
+    {
+      "skill": "applied optics",
+      "similarity_to_benchmark": 0.31,
+      "institution_courses": [
+        "PH25C01"
+      ]
+    },
+    {
+      "skill": "arithmetic and logic unit",
+      "similarity_to_benchmark": 0.5,
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "basic concepts of standardization",
+      "similarity_to_benchmark": 0.3,
+      "institution_courses": [
+        "CS25C15"
+      ]
+    },
+    {
+      "skill": "batteries",
+      "similarity_to_benchmark": 0.285,
+      "institution_courses": [
+        "CY25C01"
+      ]
+    },
+    {
+      "skill": "boolean algebra and lattice theory",
+      "similarity_to_benchmark": 0.337,
+      "institution_courses": [
+        "MA25C14"
+      ]
+    },
+    {
+      "skill": "bootcamp 1",
+      "similarity_to_benchmark": 0.385,
+      "institution_courses": [
+        "ME25C05"
+      ]
+    },
+    {
+      "skill": "bootcamp 2",
+      "similarity_to_benchmark": 0.393,
+      "institution_courses": [
+        "ME25C05"
+      ]
+    },
+    {
+      "skill": "circuits",
+      "similarity_to_benchmark": 0.455,
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "classes and objects",
+      "similarity_to_benchmark": 0.351,
+      "institution_courses": [
+        "CS25C07"
+      ]
+    },
+    {
+      "skill": "control structures",
+      "similarity_to_benchmark": 0.47,
+      "institution_courses": [
+        "CS25C01"
+      ]
+    },
+    {
+      "skill": "corrosion & control",
+      "similarity_to_benchmark": 0.267,
+      "institution_courses": [
+        "CY25C01"
+      ]
+    },
+    {
+      "skill": "database connectivity using java",
+      "similarity_to_benchmark": 0.537,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "database design and normalization",
+      "similarity_to_benchmark": 0.526,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "dc fundamentals",
+      "similarity_to_benchmark": 0.279,
+      "institution_courses": [
+        "EE25C01"
+      ]
+    },
+    {
+      "skill": "descriptive statistics",
+      "similarity_to_benchmark": 0.418,
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "design of experiments",
+      "similarity_to_benchmark": 0.437,
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "differential calculus",
+      "similarity_to_benchmark": 0.313,
+      "institution_courses": [
+        "MA25C01"
+      ]
+    },
+    {
+      "skill": "divide & conquer methods",
+      "similarity_to_benchmark": 0.498,
+      "institution_courses": [
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "eer extensions",
+      "similarity_to_benchmark": 0.286,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "electric machines",
+      "similarity_to_benchmark": 0.291,
+      "institution_courses": [
+        "EE25C01"
+      ]
+    },
+    {
+      "skill": "electrochemistry",
+      "similarity_to_benchmark": 0.182,
+      "institution_courses": [
+        "CY25C01"
+      ]
+    },
+    {
+      "skill": "file operations",
+      "similarity_to_benchmark": 0.452,
+      "institution_courses": [
+        "CS25C01"
+      ]
+    },
+    {
+      "skill": "finite automata",
+      "similarity_to_benchmark": 0.383,
+      "institution_courses": [
+        "CS25C14"
+      ]
+    },
+    {
+      "skill": "foundations of oop and java",
+      "similarity_to_benchmark": 0.434,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "functions",
+      "similarity_to_benchmark": 0.373,
+      "institution_courses": [
+        "CS25C01"
+      ]
+    },
+    {
+      "skill": "functions of several variables",
+      "similarity_to_benchmark": 0.284,
+      "institution_courses": [
+        "MA25C01"
+      ]
+    },
+    {
+      "skill": "girders",
+      "similarity_to_benchmark": 0.369,
+      "institution_courses": [
+        "PH25C01"
+      ]
+    },
+    {
+      "skill": "graph theory",
+      "similarity_to_benchmark": 0.508,
+      "institution_courses": [
+        "MA25C14"
+      ]
+    },
+    {
+      "skill": "hybrid inheritance. operator overloading",
+      "similarity_to_benchmark": 0.319,
+      "institution_courses": [
+        "CS25C07"
+      ]
+    },
+    {
+      "skill": "i/o and gui programming in java",
+      "similarity_to_benchmark": 0.416,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "i/o techniques",
+      "similarity_to_benchmark": 0.435,
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "inheritance and compile time polymorphism",
+      "similarity_to_benchmark": 0.327,
+      "institution_courses": [
+        "CS25C07"
+      ]
+    },
+    {
+      "skill": "inner product spaces",
+      "similarity_to_benchmark": 0.311,
+      "institution_courses": [
+        "MA25C02"
+      ]
+    },
+    {
+      "skill": "integral calculus",
+      "similarity_to_benchmark": 0.372,
+      "institution_courses": [
+        "MA25C01"
+      ]
+    },
+    {
+      "skill": "international standards in computer science",
+      "similarity_to_benchmark": 0.464,
+      "institution_courses": [
+        "CS25C15"
+      ]
+    },
+    {
+      "skill": "iso/iec 27001",
+      "similarity_to_benchmark": 0.275,
+      "institution_courses": [
+        "CS25C15"
+      ]
+    },
+    {
+      "skill": "java",
+      "similarity_to_benchmark": 0.504,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "java collection frame work",
+      "similarity_to_benchmark": 0.17,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "java conceptual foundations and capabilities",
+      "similarity_to_benchmark": 0.442,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "java core libraries",
+      "similarity_to_benchmark": 0.316,
+      "institution_courses": [
+        "CS25C09"
+      ]
+    },
+    {
+      "skill": "linear transformations and diagonalization",
+      "similarity_to_benchmark": 0.282,
+      "institution_courses": [
+        "MA25C02"
+      ]
+    },
+    {
+      "skill": "logic",
+      "similarity_to_benchmark": 0.43,
+      "institution_courses": [
+        "MA25C14"
+      ]
+    },
+    {
+      "skill": "logic gates",
+      "similarity_to_benchmark": 0.443,
+      "institution_courses": [
+        "PH25C03"
+      ]
+    },
+    {
+      "skill": "magnetic materials",
+      "similarity_to_benchmark": 0.24,
+      "institution_courses": [
+        "PH25C03"
+      ]
+    },
+    {
+      "skill": "management- project scheduling- devops",
+      "similarity_to_benchmark": 0.331,
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "matrix decomposition",
+      "similarity_to_benchmark": 0.346,
+      "institution_courses": [
+        "MA25C02"
+      ]
+    },
+    {
+      "skill": "minimization of dfa",
+      "similarity_to_benchmark": 0.361,
+      "institution_courses": [
+        "CS25C14"
+      ]
+    },
+    {
+      "skill": "multiple integrals",
+      "similarity_to_benchmark": 0.31,
+      "institution_courses": [
+        "MA25C01"
+      ]
+    },
+    {
+      "skill": "mysql",
+      "similarity_to_benchmark": 0.532,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "nano-chemistry",
+      "similarity_to_benchmark": 0.196,
+      "institution_courses": [
+        "CY25C01"
+      ]
+    },
+    {
+      "skill": "nano-devices",
+      "similarity_to_benchmark": 0.324,
+      "institution_courses": [
+        "PH25C03"
+      ]
+    },
+    {
+      "skill": "oscillations",
+      "similarity_to_benchmark": 0.291,
+      "institution_courses": [
+        "PH25C01"
+      ]
+    },
+    {
+      "skill": "pipeline stages and timing diagram, hazards",
+      "similarity_to_benchmark": 0.22,
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "postgresql",
+      "similarity_to_benchmark": 0.444,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "primary, foreign-relationship types & roles - constraints",
+      "similarity_to_benchmark": 0.351,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "probability and random variables",
+      "similarity_to_benchmark": 0.315,
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "problem solving basics",
+      "similarity_to_benchmark": 0.464,
+      "institution_courses": [
+        "CS25C03"
+      ]
+    },
+    {
+      "skill": "processing and pipelining",
+      "similarity_to_benchmark": 0.446,
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "project management",
+      "similarity_to_benchmark": 0.537,
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "properties of matter",
+      "similarity_to_benchmark": 0.316,
+      "institution_courses": [
+        "PH25C01"
+      ]
+    },
+    {
+      "skill": "quantum computing",
+      "similarity_to_benchmark": 0.535,
+      "institution_courses": [
+        "PH25C03"
+      ]
+    },
+    {
+      "skill": "quantum mechanics",
+      "similarity_to_benchmark": 0.352,
+      "institution_courses": [
+        "PH25C01"
+      ]
+    },
+    {
+      "skill": "query processing and indexing",
+      "similarity_to_benchmark": 0.435,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "regular expressions and languages",
+      "similarity_to_benchmark": 0.355,
+      "institution_courses": [
+        "CS25C14"
+      ]
+    },
+    {
+      "skill": "requirements analysis and specification",
+      "similarity_to_benchmark": 0.497,
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "reverse engineering",
+      "similarity_to_benchmark": 0.498,
+      "institution_courses": [
+        "ME25C05"
+      ]
+    },
+    {
+      "skill": "semiconductor devices",
+      "similarity_to_benchmark": 0.29,
+      "institution_courses": [
+        "EE25C01"
+      ]
+    },
+    {
+      "skill": "set theory, relations and functions",
+      "similarity_to_benchmark": 0.37,
+      "institution_courses": [
+        "MA25C14"
+      ]
+    },
+    {
+      "skill": "solvability and tractability",
+      "similarity_to_benchmark": 0.452,
+      "institution_courses": [
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "sql commands",
+      "similarity_to_benchmark": 0.457,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "standard libraries & header files",
+      "similarity_to_benchmark": 0.267,
+      "institution_courses": [
+        "CS25C01"
+      ]
+    },
+    {
+      "skill": "standards",
+      "similarity_to_benchmark": 0.327,
+      "institution_courses": [
+        "CS25C06"
+      ]
+    },
+    {
+      "skill": "strategy, observer, proxy, facade. architectural styles",
+      "similarity_to_benchmark": 0.405,
+      "institution_courses": [
+        "CS25C10"
+      ]
+    },
+    {
+      "skill": "string matching and convex hull algorithms",
+      "similarity_to_benchmark": 0.469,
+      "institution_courses": [
+        "CS25C12"
+      ]
+    },
+    {
+      "skill": "synchronization and deadlocks",
+      "similarity_to_benchmark": 0.497,
+      "institution_courses": [
+        "CS25C11"
+      ]
+    },
+    {
+      "skill": "synchronization tools",
+      "similarity_to_benchmark": 0.454,
+      "institution_courses": [
+        "CS25C11"
+      ]
+    },
+    {
+      "skill": "testing of hypothesis",
+      "similarity_to_benchmark": 0.394,
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "timestamp ordering, deadlocks-isolation levels - log-based recovery",
+      "similarity_to_benchmark": 0.487,
+      "institution_courses": [
+        "CS25C13"
+      ]
+    },
+    {
+      "skill": "two-dimensional random variables",
+      "similarity_to_benchmark": 0.233,
+      "institution_courses": [
+        "MA25C13"
+      ]
+    },
+    {
+      "skill": "water technology",
+      "similarity_to_benchmark": 0.28,
+      "institution_courses": [
+        "CY25C01"
+      ]
+    },
+    {
+      "skill": "waves",
+      "similarity_to_benchmark": 0.359,
+      "institution_courses": [
+        "PH25C01"
+      ]
+    }
+  ]
+}

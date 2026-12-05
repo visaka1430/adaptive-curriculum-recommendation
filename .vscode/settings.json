@@ -1,0 +1,7 @@
+{
+    "python.analysis.extraPaths": ["./src"],
+    "terminal.integrated.env.osx": {
+        "PYTHONPATH": "${workspaceFolder}/src"
+    },
+    "python.terminal.useEnvFile": true
+}

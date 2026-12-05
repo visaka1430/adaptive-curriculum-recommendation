@@ -1,0 +1,78 @@
+skill,status,similarity,closest_institution_skill,benchmark_courses,institution_courses
+avl trees,missing,0.278,algorithms,6.1210,
+bellman-ford algorithm,missing,0.505,algorithms,6.1210,
+binary heaps,missing,0.388,memory management,6.1210,
+binary trees,missing,0.442,data structures,6.1210,
+breadth-first search,missing,0.528,algorithms,6.1210,
+client/server web applications,missing,0.509,web development,6.1040,
+code readability,missing,0.503,computability,6.1020,
+compression,missing,0.397,file operations,6.3000,
+depth-first search,missing,0.451,algorithms,6.1210,
+dijkstra's algorithm,missing,0.54,algorithms,6.1210,
+discrete mathematics,missing,0.5,arithmetic and logic unit,6.1200[J],
+distributed systems,missing,0.549,computer system,6.1800,
+dynamic programming: all-pairs shortest paths,missing,0.507,greedy methods and dynamic programming,6.1210,
+filtering,missing,0.4,query processing and indexing,6.3000,
+fourier analysis,missing,0.372,integral calculus,6.3000,
+hashing,missing,0.475,algorithms,6.1210,
+image data,missing,0.488,data visualization,6.3900,
+internet of things,missing,0.455,computers,6.1820[J],
+linear-time sorting,missing,0.461,algorithms,6.1210,
+naming,missing,0.331,python,6.1800,
+networking,missing,0.535,computers,6.1800,
+overfitting and generalization,missing,0.369,algorithms,6.3900,
+p versus np,missing,0.309,computational thinking,6.1400[J],
+performance,missing,0.495,memory,6.1800,
+positioning,missing,0.36,girders,6.1820[J],
+proof techniques,missing,0.436,algorithms,6.1200[J],
+recursion,missing,0.342,algorithms,6.1010,
+reinforcement learning,missing,0.425,algorithms,6.3900,
+sampling,missing,0.362,descriptive statistics,6.3000,
+sensing,missing,0.324,nano-devices,6.1820[J],
+sequence data,missing,0.527,data structures,6.3900,
+signal processing,missing,0.505,theory of computation,6.3000,
+sorting,missing,0.444,algorithms,6.1210,
+stack and heap,missing,0.467,memory management,6.1903,
+supervised learning,missing,0.445,algorithms,6.3900,
+weighted shortest paths,missing,0.47,algorithms,6.1210,
+wireless communication,missing,0.315,computers,6.1820[J],
+xv6,missing,0.286,eer extensions,6.1810,
+computational complexity,partial,0.651,theory of computation,6.1210; 6.1400[J],CS25C14
+algorithm design,partial,0.742,algorithms,6.1220[J],CS25C03; CS25C11; CS25C12
+assembly language,partial,0.63,programming languages,6.1903,CS25C03
+computational modeling,partial,0.664,functional modeling,6.1000,CS25C10
+computer architecture,partial,0.657,computer system,6.1910,CS25C06
+computer networks,partial,0.645,computers,6.5820,CS25C03
+data types,partial,0.664,data structures,6.1010,MA25C14
+databases,partial,0.63,dbms and data modeling,6.1040,CS25C13
+designing for change,partial,0.559,software design,6.1020,CS25C10
+digital systems design,partial,0.641,digital electronics,6.1910,EE25C01
+dynamic programming: pseudopolynomial algorithms,partial,0.656,greedy methods and dynamic programming,6.1210,CS25C12
+dynamic programming: recursive algorithms,partial,0.68,greedy methods and dynamic programming,6.1210,CS25C12
+dynamic programming: subproblems,partial,0.67,greedy methods and dynamic programming,6.1210,CS25C12
+"fault tolerance, atomicity and recovery",partial,0.577,"transactions, concurrency and recovery",6.1800,CS25C13
+johnson's algorithm,partial,0.598,algorithms,6.1210,CS25C03; CS25C11; CS25C12
+machine learning,partial,0.581,algorithms,6.3900,CS25C03; CS25C11; CS25C12
+memory hierarchy,partial,0.745,memory management,6.1910,CS25C11
+operating systems: managing complexity and modularity,partial,0.697,operating systems,6.1800,CS25C11
+pointers,partial,0.688,strings & pointers,6.1903,CS25C01
+processor implementation,partial,0.605,"instruction-level parallelism, parallel processing concepts",6.1910,CS25C06
+product design,partial,0.635,software design,6.1040,CS25C10
+security and privacy,partial,0.551,cybersecurity,6.1800,CS25C15
+societal impact of computer systems,partial,0.613,computer system,6.1800,CS25C06
+systems programming,partial,0.649,software design,6.1810,CS25C10
+testing and debugging,partial,0.658,unit testing,6.1020,CS25C10
+algorithms,covered,1.0,algorithms,6.1210; 6.1220[J]; 6.3900,CS25C03; CS25C11; CS25C12
+operating systems,covered,1.0,operating systems,6.1800; 6.1810,CS25C11
+python,covered,1.0,python,6.1000; 6.1903,MA25C13
+algorithm analysis,covered,0.833,algorithms,6.1220[J],CS25C03; CS25C11; CS25C12
+c programming,covered,1.0,c programming,6.1903,CS25C01
+computability,covered,1.0,computability,6.1400[J],CS25C14
+data structures,covered,1.0,data structures,6.1210,MA25C14
+data visualization,covered,1.0,data visualization,6.8530,CS25C03
+memory management,covered,1.0,memory management,6.1903,CS25C11
+python programming,covered,0.907,python,6.1000,MA25C13
+software design,covered,1.0,software design,6.1040,CS25C10
+software development,covered,0.824,software engineering,6.1020,CS25C10; CS25C15
+software engineering,covered,1.0,software engineering,6.1010,CS25C10; CS25C15
+theory of computation,covered,1.0,theory of computation,6.1400[J],CS25C14

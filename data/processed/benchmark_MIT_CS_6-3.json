@@ -1,0 +1,354 @@
+{
+  "source_file": "MIT_CS_6-3.pdf",
+  "benchmark": true,
+  "generated_at": "2026-10-23T02:07:00.136623+00:00",
+  "course_count": 24,
+  "courses": [
+    {
+      "course_code": "6.1000",
+      "title": "Introduction to Programming and Computer Science",
+      "content_chars": 190,
+      "skills": [
+        "python"
+      ],
+      "topics": [
+        "Python programming",
+        "Computational modeling"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1010",
+      "title": "Fundamentals of Programming",
+      "content_chars": 173,
+      "skills": [
+        "software engineering"
+      ],
+      "topics": [
+        "Software engineering",
+        "Recursion",
+        "Data types"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1020",
+      "title": "Software Construction",
+      "content_chars": 219,
+      "skills": [],
+      "topics": [
+        "Software development",
+        "Testing and debugging",
+        "Code readability",
+        "Designing for change"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1040",
+      "title": "Software Design",
+      "content_chars": 229,
+      "skills": [],
+      "topics": [
+        "Software design",
+        "Product design",
+        "Client/server web applications",
+        "Databases"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1200[J]",
+      "title": "Mathematics for Computer Science",
+      "content_chars": 157,
+      "skills": [],
+      "topics": [
+        "Discrete mathematics",
+        "Proof techniques"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1210",
+      "title": "Introduction to Algorithms",
+      "content_chars": 660,
+      "skills": [
+        "algorithms",
+        "data structures"
+      ],
+      "topics": [
+        "Introduction and course overview",
+        "Data structures",
+        "Sorting",
+        "Hashing",
+        "Linear-time sorting",
+        "Binary trees",
+        "AVL trees",
+        "Binary heaps",
+        "Breadth-first search",
+        "Depth-first search",
+        "Weighted shortest paths",
+        "Bellman-Ford algorithm",
+        "Dijkstra's algorithm",
+        "Johnson's algorithm",
+        "Dynamic programming: recursive algorithms",
+        "Dynamic programming: subproblems",
+        "Dynamic programming: all-pairs shortest paths",
+        "Dynamic programming: pseudopolynomial algorithms",
+        "Computational complexity"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1220[J]",
+      "title": "Design and Analysis of Algorithms",
+      "content_chars": 175,
+      "skills": [
+        "algorithms"
+      ],
+      "topics": [
+        "Algorithm design",
+        "Algorithm analysis"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1400[J]",
+      "title": "Computability and Complexity Theory",
+      "content_chars": 221,
+      "skills": [
+        "theory of computation"
+      ],
+      "topics": [
+        "Theory of computation",
+        "Computability",
+        "Computational complexity",
+        "P versus NP"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1903",
+      "title": "Introduction to Low-level Programming in C and Assembly",
+      "content_chars": 253,
+      "skills": [
+        "python",
+        "c programming"
+      ],
+      "topics": [
+        "C programming",
+        "Assembly language",
+        "Pointers",
+        "Memory management",
+        "Stack and heap"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1910",
+      "title": "Computation Structures",
+      "content_chars": 241,
+      "skills": [
+        "computer architecture"
+      ],
+      "topics": [
+        "Digital systems design",
+        "Computer architecture",
+        "Processor implementation",
+        "Memory hierarchy"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1800",
+      "title": "Computer Systems Engineering",
+      "content_chars": 421,
+      "skills": [
+        "operating systems",
+        "distributed systems"
+      ],
+      "topics": [
+        "Operating systems: managing complexity and modularity",
+        "Networking",
+        "Distributed systems",
+        "Fault tolerance, atomicity and recovery",
+        "Security and privacy",
+        "Naming",
+        "Performance",
+        "Societal impact of computer systems",
+        "Design project"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1810",
+      "title": "Operating System Engineering",
+      "content_chars": 203,
+      "skills": [
+        "operating systems"
+      ],
+      "topics": [
+        "Operating systems",
+        "Systems programming",
+        "xv6"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.3900",
+      "title": "Introduction to Machine Learning",
+      "content_chars": 492,
+      "skills": [
+        "machine learning",
+        "algorithms",
+        "reinforcement learning"
+      ],
+      "topics": [
+        "Machine learning",
+        "Supervised learning",
+        "Reinforcement learning",
+        "Overfitting and generalization",
+        "Image data",
+        "Sequence data"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.3000",
+      "title": "Signal Processing",
+      "content_chars": 186,
+      "skills": [],
+      "topics": [
+        "Signal processing",
+        "Fourier analysis",
+        "Sampling",
+        "Filtering",
+        "Compression"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.1820[J]",
+      "title": "Mobile and Sensor Computing",
+      "content_chars": 190,
+      "skills": [
+        "internet of things"
+      ],
+      "topics": [
+        "Internet of Things",
+        "Sensing",
+        "Wireless communication",
+        "Positioning"
+      ],
+      "title_only": false
+    },
+    {
+      "course_code": "6.3700",
+      "title": "Introduction to Probability",
+      "content_chars": 29,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.4100",
+      "title": "Artificial Intelligence",
+      "content_chars": 25,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.5830",
+      "title": "Database Systems",
+      "content_chars": 18,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.5820",
+      "title": "Computer Networks",
+      "content_chars": 19,
+      "skills": [
+        "computer networks"
+      ],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.5660",
+      "title": "Computer Systems Security",
+      "content_chars": 27,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.1600",
+      "title": "Foundations of Computer Security",
+      "content_chars": 34,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.1060",
+      "title": "Software Performance Engineering",
+      "content_chars": 34,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.4500",
+      "title": "Design for the Web: Languages and User Interfaces",
+      "content_chars": 51,
+      "skills": [],
+      "topics": [],
+      "title_only": true
+    },
+    {
+      "course_code": "6.8530",
+      "title": "Interactive Data Visualization",
+      "content_chars": 32,
+      "skills": [
+        "data visualization"
+      ],
+      "topics": [],
+      "title_only": true
+    }
+  ],
+  "program_skills": [
+    "algorithms",
+    "c programming",
+    "computer architecture",
+    "computer networks",
+    "data structures",
+    "data visualization",
+    "distributed systems",
+    "internet of things",
+    "machine learning",
+    "operating systems",
+    "python",
+    "reinforcement learning",
+    "software engineering",
+    "theory of computation"
+  ],
+  "skill_course_counts": {
+    "algorithms": 3,
+    "python": 2,
+    "operating systems": 2,
+    "software engineering": 1,
+    "data structures": 1,
+    "theory of computation": 1,
+    "c programming": 1,
+    "computer architecture": 1,
+    "distributed systems": 1,
+    "machine learning": 1,
+    "reinforcement learning": 1,
+    "internet of things": 1,
+    "computer networks": 1,
+    "data visualization": 1
+  }
+}

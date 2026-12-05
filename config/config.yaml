@@ -1,0 +1,16 @@
+github:
+  days_back: 30
+  per_page: 100
+  max_pages: 3
+  min_stars: 10
+  request_delay_seconds: 1.5
+  output_dir: "data/processed"
+
+job_postings:
+  adzuna_country: "us"
+  adzuna_query: "software engineer"
+  adzuna_results_per_page: 50
+  adzuna_max_pages: 3
+  remoteok_max_results: 200
+  request_delay_seconds: 1.0
+  output_dir: "data/processed"
