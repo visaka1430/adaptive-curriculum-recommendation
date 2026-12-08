@@ -38,7 +38,9 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(PROJECT_ROOT / "src"))  # so this script runs without `pip install -e .`
+sys.path.insert(
+    0, str(PROJECT_ROOT / "src")
+)  # so this script runs without `pip install -e .`
 
 import yaml  # noqa: E402
 
@@ -51,12 +53,20 @@ if not logger.handlers:
 
 # Where the first versions of the GitHub/jobs scrapers accidentally wrote their output
 # (relative-path bug). We still look here as a fallback, and warn.
-STRAY_PROCESSED_DIR = PROJECT_ROOT / "src" / "curriculum_matcher" / "data_ingestion" / "data" / "processed"
+STRAY_PROCESSED_DIR = (
+    PROJECT_ROOT
+    / "src"
+    / "curriculum_matcher"
+    / "data_ingestion"
+    / "data"
+    / "processed"
+)
 
 
 # ---------------------------------------------------------------------------
 # Config + file helpers
 # ---------------------------------------------------------------------------
+
 
 def _load_config(config_path: str = "config/config.yaml") -> dict:
     defaults = {
@@ -81,8 +91,12 @@ def _find_file(processed_dir: Path, name_or_pattern: str) -> Path | None:
         matches = sorted(folder.glob(name_or_pattern)) if folder.exists() else []
         if matches:
             if folder == STRAY_PROCESSED_DIR:
-                logger.warning("%s found in the stray folder %s - move it to %s",
-                               matches[-1].name, folder, processed_dir)
+                logger.warning(
+                    "%s found in the stray folder %s - move it to %s",
+                    matches[-1].name,
+                    folder,
+                    processed_dir,
+                )
             return matches[-1]
     logger.warning("No file matching %s found in %s", name_or_pattern, processed_dir)
     return None
@@ -102,6 +116,7 @@ def _clean(skill: str) -> str:
 # ---------------------------------------------------------------------------
 # Per-source extraction: each returns a list of (skill, raw_weight)
 # ---------------------------------------------------------------------------
+
 
 def extract_from_github(data) -> list[tuple[str, float]]:
     if not data:
@@ -128,13 +143,20 @@ def extract_from_job_postings(data) -> list[tuple[str, float]]:
 def extract_from_industry_reports(data) -> list[tuple[str, float]]:
     if not data:
         return []
-    return [(t["name"], float(t.get("mentions", 1))) for r in data for t in r.get("technologies", [])]
+    return [
+        (t["name"], float(t.get("mentions", 1)))
+        for r in data
+        for t in r.get("technologies", [])
+    ]
 
 
 def extract_from_technology_trends(data) -> list[tuple[str, float]]:
     if not data:
         return []
-    return [(row["technology"], float(row.get("stackoverflow_usage_count", 0) or 0)) for row in data]
+    return [
+        (row["technology"], float(row.get("stackoverflow_usage_count", 0) or 0))
+        for row in data
+    ]
 
 
 def extract_from_research_publications(data) -> list[tuple[str, float]]:
@@ -158,6 +180,7 @@ def extract_from_certifications(data) -> list[tuple[str, float]]:
 # Aggregation
 # ---------------------------------------------------------------------------
 
+
 def aggregate_skills(source_entries: dict[str, list[tuple[str, float]]]) -> dict:
     """
     Returns {skill: {"total_weight": float, "sources": {src: raw}, "source_scores": {src: 0-1}}}
@@ -178,7 +201,9 @@ def aggregate_skills(source_entries: dict[str, list[tuple[str, float]]]) -> dict
     for source, totals in per_source.items():
         peak = max(totals.values()) or 1.0
         for skill, raw in totals.items():
-            rec = aggregated.setdefault(skill, {"total_weight": 0.0, "sources": {}, "source_scores": {}})
+            rec = aggregated.setdefault(
+                skill, {"total_weight": 0.0, "sources": {}, "source_scores": {}}
+            )
             score = raw / peak
             rec["sources"][source] = raw
             rec["source_scores"][source] = round(score, 4)
@@ -193,6 +218,7 @@ def aggregate_skills(source_entries: dict[str, list[tuple[str, float]]]) -> dict
 # Storage
 # ---------------------------------------------------------------------------
 
+
 def store_in_chroma(aggregated: dict, config: dict) -> None:
     import chromadb
 
@@ -200,15 +226,19 @@ def store_in_chroma(aggregated: dict, config: dict) -> None:
     persist_dir.mkdir(parents=True, exist_ok=True)
     client = chromadb.PersistentClient(path=str(persist_dir))
 
-    try:  # rebuild from scratch (see module docstring)
+    # Embed FIRST. If this fails (model download, memory...), the old collection is still
+    # in place and the app keeps working with last week's data.
+    names = list(aggregated)
+    logger.info(
+        "Embedding %d unique skills with %s", len(names), config["embedding_model"]
+    )
+    embeddings = embed_texts(names, config["embedding_model"])
+
+    try:  # then rebuild from scratch (see module docstring)
         client.delete_collection(config["chroma_collection_name"])
     except Exception:
         pass
     collection = client.create_collection(name=config["chroma_collection_name"])
-
-    names = list(aggregated)
-    logger.info("Embedding %d unique skills with %s", len(names), config["embedding_model"])
-    embeddings = embed_texts(names, config["embedding_model"])
 
     now = datetime.now(timezone.utc).isoformat()
     batch = 2000  # Chroma limits how many items one call may carry
@@ -228,7 +258,11 @@ def store_in_chroma(aggregated: dict, config: dict) -> None:
                 for n in chunk
             ],
         )
-    logger.info("Stored %d skills in Chroma collection '%s'", len(names), config["chroma_collection_name"])
+    logger.info(
+        "Stored %d skills in Chroma collection '%s'",
+        len(names),
+        config["chroma_collection_name"],
+    )
 
 
 def store_in_sqlite(aggregated: dict, config: dict) -> None:
@@ -253,7 +287,13 @@ def store_in_sqlite(aggregated: dict, config: dict) -> None:
     cur.executemany(
         "INSERT INTO skills VALUES (?, ?, ?, ?, ?)",
         [
-            (name, rec["total_weight"], json.dumps(rec["sources"]), json.dumps(rec["source_scores"]), now)
+            (
+                name,
+                rec["total_weight"],
+                json.dumps(rec["sources"]),
+                json.dumps(rec["source_scores"]),
+                now,
+            )
             for name, rec in aggregated.items()
         ],
     )
@@ -266,17 +306,30 @@ def store_in_sqlite(aggregated: dict, config: dict) -> None:
 # Main
 # ---------------------------------------------------------------------------
 
+
 def build_skill_database(config_path: str = "config/config.yaml") -> dict:
     config = _load_config(config_path)
     processed = PROJECT_ROOT / config["processed_dir"]
 
     source_entries = {
-        "github": extract_from_github(_load_json(_find_file(processed, "github_trends_*.json"))),
-        "job_postings": extract_from_job_postings(_load_json(_find_file(processed, "job_postings_*.json"))),
-        "industry_reports": extract_from_industry_reports(_load_json(_find_file(processed, "industry_reports.json"))),
-        "technology_trends": extract_from_technology_trends(_load_json(_find_file(processed, "technology_trends.json"))),
-        "research_publications": extract_from_research_publications(_load_json(_find_file(processed, "research_publications.json"))),
-        "certifications": extract_from_certifications(_load_json(_find_file(processed, "certifications.json"))),
+        "github": extract_from_github(
+            _load_json(_find_file(processed, "github_trends_*.json"))
+        ),
+        "job_postings": extract_from_job_postings(
+            _load_json(_find_file(processed, "job_postings_*.json"))
+        ),
+        "industry_reports": extract_from_industry_reports(
+            _load_json(_find_file(processed, "industry_reports.json"))
+        ),
+        "technology_trends": extract_from_technology_trends(
+            _load_json(_find_file(processed, "technology_trends.json"))
+        ),
+        "research_publications": extract_from_research_publications(
+            _load_json(_find_file(processed, "research_publications.json"))
+        ),
+        "certifications": extract_from_certifications(
+            _load_json(_find_file(processed, "certifications.json"))
+        ),
     }
 
     for name, entries in source_entries.items():
@@ -284,7 +337,10 @@ def build_skill_database(config_path: str = "config/config.yaml") -> dict:
 
     aggregated = aggregate_skills(source_entries)
     if not aggregated:
-        sys.exit("No skills extracted from any source - check that the JSON files are in " + str(processed))
+        sys.exit(
+            "No skills extracted from any source - check that the JSON files are in "
+            + str(processed)
+        )
     logger.info("Aggregated into %d unique skills", len(aggregated))
 
     store_in_chroma(aggregated, config)
@@ -294,7 +350,9 @@ def build_skill_database(config_path: str = "config/config.yaml") -> dict:
 
 if __name__ == "__main__":
     result = build_skill_database()
-    top = sorted(result.items(), key=lambda kv: kv[1]["total_weight"], reverse=True)[:10]
+    top = sorted(result.items(), key=lambda kv: kv[1]["total_weight"], reverse=True)[
+        :10
+    ]
     print("\nTop 10 skills by combined score (max possible = number of sources):")
     for skill, info in top:
         print(f"  {skill:<30} {info['total_weight']:<6} from {sorted(info['sources'])}")

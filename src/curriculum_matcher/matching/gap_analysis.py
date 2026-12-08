@@ -157,6 +157,81 @@ def analyze_gaps(
     return {"level": level, "summary": summary, "gaps": results}
 
 
+def analyze_benchmark_gaps(
+    user_skills: list[str],
+    benchmark_skills: list[str],
+    level: str = "institution",
+    config_path: str = "config/config.yaml",
+) -> dict:
+    """
+    Compares user_skills against a BENCHMARK (e.g. MIT's skills) instead of industry demand.
+
+    analyze_gaps() asks:  "which in-demand industry skills are missing?"
+    this function asks:   "which skills does the benchmark teach that we do not?"
+
+    For every benchmark skill it finds the closest user skill (cosine similarity) and labels it
+    covered / partial / missing with the SAME thresholds as analyze_gaps. It also returns the
+    user skills that have no counterpart in the benchmark.
+
+    Returns:
+        {"level", "comparison": "benchmark", "thresholds", "summary",
+         "gaps": [{skill, status, similarity, closest_user_skill}, ...],   # benchmark skills
+         "user_only_skills": [{skill, similarity_to_benchmark}, ...]}
+    """
+    config = _load_config(config_path)
+    user = sorted({s.lower().strip() for s in user_skills if s and s.strip()})
+    bench = sorted({s.lower().strip() for s in benchmark_skills if s and s.strip()})
+    if not user:
+        raise ValueError("No skills provided to analyze.")
+    if not bench:
+        raise ValueError("The benchmark has no skills.")
+
+    user_vecs = embed_texts(user, config["embedding_model"])
+    bench_vecs = embed_texts(bench, config["embedding_model"])
+    sims = bench_vecs @ user_vecs.T  # (benchmark x user); rows are L2-normalised
+
+    covered_t, partial_t = config["covered_threshold"], config["partial_threshold"]
+    gaps = []
+    for i, name in enumerate(bench):
+        j = int(sims[i].argmax())
+        sim = float(sims[i, j])
+        status = (
+            "covered"
+            if sim >= covered_t
+            else "partial"
+            if sim >= partial_t
+            else "missing"
+        )
+        gaps.append(
+            {
+                "skill": name,
+                "status": status,
+                "similarity": round(sim, 3),
+                "closest_user_skill": user[j],
+            }
+        )
+
+    status_rank = {"missing": 0, "partial": 1, "covered": 2}
+    gaps.sort(key=lambda g: (status_rank[g["status"]], g["similarity"]))
+
+    best_for_user = sims.max(axis=0)  # best benchmark match for each user skill
+    user_only = [
+        {"skill": user[k], "similarity_to_benchmark": round(float(best_for_user[k]), 3)}
+        for k in range(len(user))
+        if best_for_user[k] < partial_t
+    ]
+
+    summary = {s: sum(1 for g in gaps if g["status"] == s) for s in status_rank}
+    return {
+        "level": level,
+        "comparison": "benchmark",
+        "thresholds": {"covered": covered_t, "partial": partial_t},
+        "summary": summary,
+        "gaps": gaps,
+        "user_only_skills": user_only,
+    }
+
+
 if __name__ == "__main__":
     # Tiny demo: a pretend student who knows a few things.
     demo_skills = [

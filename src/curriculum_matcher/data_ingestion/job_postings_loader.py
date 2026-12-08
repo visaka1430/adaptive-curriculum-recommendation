@@ -23,7 +23,7 @@ import logging
 import os
 from pathlib import Path
 import time
-
+from datetime import datetime, timezone
 import requests
 import yaml
 
@@ -51,7 +51,7 @@ class JobAPIError(RuntimeError):
 
 def _load_config(config_path: str = "config/config.yaml") -> dict:
     defaults = {
-        "adzuna_country": "us",
+        "adzuna_country": "in",
         "adzuna_query": "software engineer",
         "adzuna_results_per_page": 50,
         "adzuna_max_pages": 3,
@@ -87,7 +87,7 @@ def _get_adzuna_credentials() -> tuple[str, str]:
 
 def fetch_adzuna_jobs(
     query: str = "software engineer",
-    country: str = "us",
+    country: str = "in",
     results_per_page: int = 50,
     max_pages: int = 3,
     request_delay_seconds: float = 1.0,

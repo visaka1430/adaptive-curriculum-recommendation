@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Curriculum Gap Analysis</title>
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 980px; margin: 2rem auto; padding: 0 1rem; color: #1f2937; }
+  h1 { font-size: 1.5rem; }
+  form { display: grid; gap: .9rem; padding: 1rem; border: 1px solid #d1d5db; border-radius: 8px; }
+  label { font-weight: 600; display: block; margin-bottom: .25rem; }
+  .inline { display: inline; font-weight: 400; }
+  textarea, input[type=file] { width: 100%; box-sizing: border-box; }
+  textarea { min-height: 70px; padding: .5rem; font: inherit; }
+  button { padding: .6rem 1.2rem; font-size: 1rem; cursor: pointer; border-radius: 6px; border: 0; background: #2563eb; color: #fff; }
+  button.secondary { background: #374151; font-size: .9rem; padding: .4rem .9rem; }
+  button:disabled { background: #9ca3af; cursor: wait; }
+  .row { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+  #message { margin: 1rem 0 .3rem; }
+  #freshness { color: #6b7280; font-size: .88rem; margin-bottom: .8rem; }
+  .error { color: #b91c1c; }
+  .tabs { display: flex; gap: .5rem; border-bottom: 2px solid #e5e7eb; margin-bottom: 1rem; }
+  .tab { padding: .5rem 1rem; cursor: pointer; border: 0; background: none; font-size: 1rem; border-bottom: 3px solid transparent; margin-bottom: -2px; }
+  .tab.active { border-bottom-color: #2563eb; font-weight: 600; }
+  .toolbar { display: flex; gap: .6rem; align-items: center; flex-wrap: wrap; margin-bottom: 1rem; }
+  .badge { padding: .3rem .8rem; border-radius: 999px; font-weight: 600; cursor: pointer; border: 2px solid transparent; }
+  .badge.active { border-color: #111827; }
+  .missing { background: #fee2e2; color: #991b1b; }
+  .partial { background: #fef3c7; color: #92400e; }
+  .covered { background: #dcfce7; color: #166534; }
+  .all { background: #e5e7eb; }
+  .spacer { flex: 1; }
+  table { border-collapse: collapse; width: 100%; font-size: .92rem; }
+  th, td { text-align: left; padding: .4rem .5rem; border-bottom: 1px solid #e5e7eb; }
+  th { background: #f9fafb; }
+  .note { color: #6b7280; font-size: .88rem; margin: .6rem 0; }
+  details { margin-top: 1.5rem; }
+  pre { background: #f3f4f6; padding: 1rem; overflow: auto; max-height: 300px; }
+</style>
+</head>
+<body>
+<h1>Curriculum Gap Analysis</h1>
+<p>Upload a syllabus PDF and see which in-demand industry skills it covers, partly covers or misses.</p>
+
+<form id="form">
+  <div class="row">
+    <label><input type="radio" name="level" value="institution" checked> Institution</label>
+    <label><input type="radio" name="level" value="student"> Student</label>
+  </div>
+  <div>
+    <label for="curriculum">Curriculum / syllabus (PDF)</label>
+    <input id="curriculum" name="curriculum" type="file" accept="application/pdf">
+  </div>
+  <div>
+    <label for="extra">Extra skills (optional, comma-separated: courses done, workshops, tools)</label>
+    <textarea id="extra" name="extra_skills" placeholder="python, sql, docker workshop"></textarea>
+  </div>
+  <div>
+    <input id="benchmark" name="benchmark" type="checkbox">
+    <label for="benchmark" class="inline">Also compare with the benchmark university (MIT)</label>
+  </div>
+  <button id="go" type="submit">Analyze</button>
+</form>
+
+<div id="message"></div>
+<div id="results" hidden>
+  <div id="freshness"></div>
+  <div class="tabs" id="tabs"></div>
+  <div class="toolbar" id="toolbar"></div>
+  <div class="note" id="note"></div>
+  <table>
+    <thead id="head"></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <details><summary>Raw JSON from the server</summary><pre id="raw"></pre></details>
+</div>
+
+<script>
+// Each tab = one analysis. `cols` says which fields to show and what to call them.
+const VIEWS = {
+  industry: {
+    label: "Industry demand",
+    note: "Skills employers ask for, and how well your curriculum covers them.",
+    cols: [["skill", "Industry skill"], ["status", "Status"], ["similarity", "Similarity"],
+           ["demand_weight", "Demand"], ["closest_user_skill", "Closest skill you have"],
+           ["provided_by_courses", "Courses"]],
+  },
+  benchmark: {
+    label: "Benchmark",
+    note: "Skills the benchmark university teaches, and how well your curriculum covers them.",
+    cols: [["skill", "Benchmark skill"], ["status", "Status"], ["similarity", "Similarity"],
+           ["benchmark_courses", "Taught in (benchmark)"], ["closest_user_skill", "Closest skill you have"],
+           ["provided_by_courses", "Your courses"]],
+  },
+};
+
+const form = document.getElementById("form");
+const go = document.getElementById("go");
+const message = document.getElementById("message");
+const results = document.getElementById("results");
+let data = null;        // last server response
+let view = "industry";  // which tab is open
+let filter = "missing"; // which status is shown (missing first: that is what people look for)
+
+form.addEventListener("submit", async (event) => {
+  event.preventDefault();                       // stop the browser reloading the page
+  go.disabled = true;
+  message.className = "";
+  message.textContent = "Analyzing... the first run loads the model and can take a minute.";
+  results.hidden = true;
+
+  try {
+    const response = await fetch("/api/analyze", { method: "POST", body: new FormData(form) });
+    const text = await response.text();
+    let body;
+    try { body = JSON.parse(text); }
+    catch {                                       // the server sent HTML (a crash page), not JSON
+      const plain = text.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 200);
+      throw new Error(`Server error (HTTP ${response.status}): ${plain} - see the terminal running app.py.`);
+    }
+    if (!response.ok) throw new Error(body.error || "Something went wrong.");
+    data = body;
+    view = "industry";
+    filter = "missing";
+    message.textContent = `Read ${data.courses_found} courses and ${data.skills_found} skills (${data.level}).`;
+    if (data.benchmark_error) message.textContent += `  Benchmark not shown: ${data.benchmark_error}`;
+    document.getElementById("freshness").textContent = data.industry_data_updated
+      ? `Industry skill data last updated: ${data.industry_data_updated}` : "";
+    document.getElementById("raw").textContent = JSON.stringify(data, null, 2);
+    render();
+    results.hidden = false;
+  } catch (err) {
+    message.className = "error";
+    message.textContent = err.message;
+  } finally {
+    go.disabled = false;
+  }
+});
+
+function current() {                            // the data for the open tab
+  return view === "benchmark" ? data.benchmark : data;
+}
+
+function render() {
+  renderTabs();
+  renderToolbar();
+  renderTable();
+}
+
+function renderTabs() {
+  const box = document.getElementById("tabs");
+  box.replaceChildren();
+  const keys = data.benchmark ? ["industry", "benchmark"] : ["industry"];
+  for (const key of keys) {
+    const b = document.createElement("button");
+    b.type = "button";
+    b.className = "tab" + (key === view ? " active" : "");
+    b.textContent = key === "benchmark" ? `Benchmark (${data.benchmark.name.replace(/^benchmark_|\.json$/g, "")})`
+                                        : VIEWS[key].label;
+    b.onclick = () => { view = key; filter = "missing"; render(); };
+    box.appendChild(b);
+  }
+}
+
+function renderToolbar() {
+  const box = document.getElementById("toolbar");
+  box.replaceChildren();
+  const d = current();
+  const items = [["missing", `Missing (${d.summary.missing})`], ["partial", `Partial (${d.summary.partial})`],
+                 ["covered", `Covered (${d.summary.covered})`], ["all", `All (${d.gaps.length})`]];
+  for (const [key, label] of items) {
+    const b = document.createElement("span");
+    b.className = `badge ${key}` + (key === filter ? " active" : "");
+    b.textContent = label;
+    b.onclick = () => { filter = key; renderToolbar(); renderTable(); };
+    box.appendChild(b);
+  }
+  const spacer = document.createElement("span");
+  spacer.className = "spacer";
+  box.appendChild(spacer);
+  const dl = document.createElement("button");
+  dl.type = "button";
+  dl.className = "secondary";
+  dl.textContent = "Download CSV";
+  dl.onclick = downloadCsv;
+  box.appendChild(dl);
+  document.getElementById("note").textContent = VIEWS[view].note;
+}
+
+function visibleRows() {
+  return current().gaps.filter(g => filter === "all" || g.status === filter);
+}
+
+function cellText(value) {
+  return Array.isArray(value) ? value.join(", ") : String(value ?? "");
+}
+
+function renderTable() {
+  const cols = VIEWS[view].cols;
+  const head = document.getElementById("head");
+  head.replaceChildren();
+  const hr = document.createElement("tr");
+  for (const [, title] of cols) {
+    const th = document.createElement("th");
+    th.textContent = title;
+    hr.appendChild(th);
+  }
+  head.appendChild(hr);
+
+  const body = document.getElementById("rows");
+  body.replaceChildren();
+  for (const g of visibleRows()) {
+    const tr = document.createElement("tr");
+    for (const [key] of cols) {
+      const td = document.createElement("td");
+      td.textContent = cellText(g[key]);        // textContent (not innerHTML) keeps PDF text from running as code
+      if (key === "status") td.className = g.status;
+      tr.appendChild(td);
+    }
+    body.appendChild(tr);
+  }
+}
+
+function downloadCsv() {
+  const cols = VIEWS[view].cols;
+  const esc = v => `"${cellText(v).replaceAll('"', '""')}"`;
+  const lines = [cols.map(([, t]) => esc(t)).join(",")];
+  for (const g of visibleRows()) lines.push(cols.map(([k]) => esc(g[k])).join(","));
+  const url = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = `${view}_${filter}_skills.csv`;
+  a.click();
+  URL.revokeObjectURL(url);
+}
+</script>
+</body>
+</html>

@@ -126,15 +126,23 @@ def split_into_courses(pages: list[str]) -> list[dict]:
             # title at all, so they fall back to their code.
             if not title and i + 1 < len(all_lines):
                 nxt = all_lines[i + 1]
-                if not re.fullmatch(r"[\d\s]+", nxt) and not nxt.lower().startswith("course obj"):
+                if not re.fullmatch(r"[\d\s]+", nxt) and not nxt.lower().startswith(
+                    "course obj"
+                ):
                     title = nxt
-            existing = next((c for c in courses if c["course_code"] == m.group(1)), None)
+            existing = next(
+                (c for c in courses if c["course_code"] == m.group(1)), None
+            )
             if existing is not None:  # same header seen twice (e.g. split across pages)
                 if title and existing["title"] == existing["course_code"]:
                     existing["title"] = title
                 current = existing
             else:
-                current = {"course_code": m.group(1), "title": title or m.group(1), "lines": []}
+                current = {
+                    "course_code": m.group(1),
+                    "title": title or m.group(1),
+                    "lines": [],
+                }
                 courses.append(current)
             continue
         if current is not None:
@@ -174,11 +182,44 @@ def course_content_text(lines: list[str]) -> str:
     return re.sub(r"(\w)- (\w)", r"\1\2", text)  # re-join hyphenated line breaks
 
 
+def _whole_document_fallback(pages: list[str]) -> list[dict]:
+    """Used when no course headers are recognised (a PDF laid out differently from BE_CSE).
+    Reads the whole document as ONE block, so skills are still found - but we cannot say
+    which course teaches what."""
+    lines = [ln for page in pages for ln in clean_page(page)]
+    text = re.sub(r"(\w)- (\w)", r"\1\2", " ".join(lines))
+    if len(text.strip()) < 100:
+        raise ValueError(
+            "this PDF has almost no readable text - it is probably a scan (an image). "
+            "It needs OCR first, or upload a PDF with selectable text."
+        )
+    topics: list[str] = []
+    for page in pages:  # per page, because extract_topics stops at 'References:'
+        for t in extract_topics(clean_page(page)):
+            if t.lower() not in {x.lower() for x in topics}:
+                topics.append(t)
+    return [
+        {
+            "course_code": "ALL",
+            "title": "Whole document (no course headers recognised)",
+            "content_chars": len(text),
+            "skills": extract_skills_from_text(text),
+            "topics": topics,
+        }
+    ]
+
+
 def parse_syllabus(pdf_path: str | Path) -> dict:
     pages = extract_pages(pdf_path)
     courses_raw = split_into_courses(pages)
+    parse_mode = "course_headers"
+    if not courses_raw:
+        parse_mode = "whole_document"
+        logger.warning(
+            "No course headers recognised in %s - reading it as one document.", pdf_path
+        )
 
-    courses = []
+    courses = [] if parse_mode == "course_headers" else _whole_document_fallback(pages)
     for c in courses_raw:
         text = course_content_text(c["lines"])
         courses.append(
@@ -186,16 +227,21 @@ def parse_syllabus(pdf_path: str | Path) -> dict:
                 "course_code": c["course_code"],
                 "title": c["title"],
                 "content_chars": len(text),
-                "skills": extract_skills_from_text(text),  # matched against the vocabulary
-                "topics": extract_topics(c["lines"]),      # unit headings from the syllabus
+                "skills": extract_skills_from_text(
+                    text
+                ),  # matched against the vocabulary
+                "topics": extract_topics(c["lines"]),  # unit headings from the syllabus
             }
         )
 
-    all_skills = Counter(s for c in courses for s in c["skills"] + [t.lower() for t in c["topics"]])
+    all_skills = Counter(
+        s for c in courses for s in c["skills"] + [t.lower() for t in c["topics"]]
+    )
     return {
         "source_file": Path(pdf_path).name,
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "page_count": len(pages),
+        "parse_mode": parse_mode,  # "course_headers" or "whole_document"
         "course_count": len(courses),
         "courses": courses,
         # Flat, deduplicated skills + topics: this is what the gap analysis consumes.
@@ -231,15 +277,24 @@ def _resolve_pdf(argv: list[str]) -> Path:
     if len(pdfs) == 1:
         return pdfs[0]
     if not pdfs:
-        sys.exit(f"No PDF given and none found in {folder}. Pass the path: "
-                 f"python -m curriculum_matcher.data_ingestion.pdf_parser path/to/syllabus.pdf")
-    sys.exit("Several PDFs in data/raw/curricula/ - pass one explicitly:\n  " + "\n  ".join(map(str, pdfs)))
+        sys.exit(
+            f"No PDF given and none found in {folder}. Pass the path: "
+            f"python -m curriculum_matcher.data_ingestion.pdf_parser path/to/syllabus.pdf"
+        )
+    sys.exit(
+        "Several PDFs in data/raw/curricula/ - pass one explicitly:\n  "
+        + "\n  ".join(map(str, pdfs))
+    )
 
 
 if __name__ == "__main__":
     pdf = _resolve_pdf(sys.argv)
     result = parse_syllabus(pdf)
     save(result)
-    print(f"{result['course_count']} courses, {len(result['program_skills'])} distinct skills/topics")
+    print(
+        f"{result['course_count']} courses, {len(result['program_skills'])} distinct skills/topics"
+    )
     for c in result["courses"]:
-        print(f"  {c['course_code']:<9} {c['title'][:45]:<45} {len(c['skills']):>2} skills  {len(c['topics']):>2} topics")
+        print(
+            f"  {c['course_code']:<9} {c['title'][:45]:<45} {len(c['skills']):>2} skills  {len(c['topics']):>2} topics"
+        )

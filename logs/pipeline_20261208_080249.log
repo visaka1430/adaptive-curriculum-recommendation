@@ -1,0 +1,66 @@
+Pipeline started 20261208_080249 UTC  (steps: github, jobs, industry_reports, technology_trends, research_publications, certifications)
+--- github (attempt 1) exit code 0
+Top languages: [('Python', 69), ('Rust', 51), ('TypeScript', 41), ('JavaScript', 30), ('Swift', 15), ('C++', 15), ('HTML', 13), ('C', 11), ('Go', 10), ('Kotlin', 6)]
+Top topics: [('claude-code', 42), ('rust', 33), ('codex', 29), ('mcp', 28), ('windows', 27), ('ai-agents', 26), ('agent-skills', 25), ('llm', 19), ('macos', 16), ('self-hosted', 14)]
+
+INFO:curriculum_matcher.github_scraper:Fetched 300 repos (query: created:>2026-11-08 stars:>=10)
+INFO:curriculum_matcher.github_scraper:Saved GitHub trend snapshot to /Users/visakasriram/Documents/python-projects /adaptive_curriculum/data/processed/github_trends_20261208.json
+--- jobs (attempt 1) exit code 0
+Total jobs collected: 250
+  Adzuna:   150
+  RemoteOK: 100
+
+INFO:curriculum_matcher.job_postings_loader:Fetched 150 jobs from Adzuna (query: software engineer)
+INFO:curriculum_matcher.job_postings_loader:Fetched 100 jobs from RemoteOK
+INFO:curriculum_matcher.job_postings_loader:Saved job postings snapshot to /Users/visakasriram/Documents/python-projects /adaptive_curriculum/data/processed/job_postings_20261208.json
+--- industry_reports (attempt 1) exit code 0
+Found 0 PDF file(s) in 'data/raw/industry_reports'.
+Successfully processed 0 report(s). Output written to 'data/processed/industry_reports.json'.
+
+/Users/visakasriram/Documents/python-projects /adaptive_curriculum/.venv-1/lib/python3.14/site-packages/fitz/__init__.py:17: FutureWarning: The `fitz` API is deprecated and will be removed in future. Use `import pymupdf` instead.
+  warnings.warn(
+--- technology_trends (attempt 1) exit code 1
+Traceback (most recent call last):
+  File "<frozen runpy>", line 203, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/Users/visakasriram/Documents/python-projects /adaptive_curriculum/src/curriculum_matcher/data_ingestion/technology_trends.py", line 3, in <module>
+    import pandas as pd
+ModuleNotFoundError: No module named 'pandas'
+--- research_publications (attempt 1) exit code 0
+Fetching cs.AI...
+Fetching cs.LG...
+Fetching cs.CL...
+Fetching cs.CV...
+Fetching cs.RO...
+Total unique papers fetched: 138
+Saved to data/processed/research_publications.json
+--- certifications (attempt 1) exit code 0
+  edX fetch failed for 'artificial intelligence': HTTP Error 401: Unauthorized
+Fetching edX courses for: machine learning
+  edX fetch failed for 'machine learning': HTTP Error 401: Unauthorized
+Fetching edX courses for: data science
+  edX fetch failed for 'data science': HTTP Error 401: Unauthorized
+Fetching edX courses for: cloud computing
+  edX fetch failed for 'cloud computing': HTTP Error 401: Unauthorized
+Saved 30 entries to data/processed/certifications.json
+--- build_skill_database (attempt 1) exit code 0
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 5715.60it/s]
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main/additional_chat_templates?recursive=false&expand=false "HTTP/1.1 404 Not Found"
+INFO:httpx2:HTTP Request: GET https://huggingface.co/api/models/sentence-transformers/all-MiniLM-L6-v2/tree/main?recursive=true&expand=false "HTTP/1.1 200 OK"
+INFO:httpx2:HTTP Request: HEAD https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2/resolve/1110a243fdf4706b3f48f1d95db1a4f5529b4d41/2_Normalize/config.json "HTTP/1.1 404 Not Found"
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+WARNING:huggingface_hub.utils._http:Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO:curriculum_matcher.build_skill_database:Stored 201 skills in Chroma collection 'industry_skills'
+INFO:curriculum_matcher.build_skill_database:Stored 201 skills in SQLite at /Users/visakasriram/Documents/python-projects /adaptive_curriculum/data/skills.db
+
+SUMMARY
+step                    status          seconds  output / problem
+github                  ok              15.8     github_trends_20261208.json
+jobs                    ok              12.5     job_postings_20261208.json
+industry_reports        ok              1.5      industry_reports.json
+technology_trends       missing_module  0.0      ModuleNotFoundError: No module named 'pandas'
+research_publications   ok              58.4     research_publications.json
+certifications          ok              10.7     certifications.json
+build_skill_database    ok              10.6     
+
+Some steps need attention (see above).  Log: /Users/visakasriram/Documents/python-projects /adaptive_curriculum/logs/pipeline_20261208_080249.log
